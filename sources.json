@@ -1,10 +1,12 @@
 {
-  "version": "20260529-Hybrid",
-  "comment": "Aniweb 混合型动态网络路由协议 (公开端点未加密)",
+  "version": "20260529-Ultimate-Plus",
+  "comment": "Aniweb 终极混合型保活配置文件",
   
   "global_apis": {
     "bangumi_base": "https://api.bgm.tv",
-    "dandanplay_base": "https://api.dandanplay.net/api/v2"
+    "dandanplay_base": "https://api.dandanplay.net/api/v2",
+    "moegirl_api": "https://zh.moegirl.org.cn/api.php",
+    "bilibili_search": "https://api.bilibili.com/x/web-interface/wbi/search/type"
   },
   
   "dynamic_http_pipelines": [
