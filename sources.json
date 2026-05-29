@@ -1,69 +1,45 @@
 {
-  "version": "20260529-MergedKazumi",
-  "comment": "Animeko 融合截图全活纯动漫保活配置文件",
+  "version": "20260529-Hybrid",
+  "comment": "Aniweb 混合型动态网络路由协议 (公开端点未加密)",
   
   "global_apis": {
     "bangumi_base": "https://api.bgm.tv",
     "dandanplay_base": "https://api.dandanplay.net/api/v2"
   },
   
-  "primary_anime_apis": [
+  "dynamic_http_pipelines": [
     { 
-      "name": "蜜桃动漫 (极速蓝光线)", 
-      "api": "https://cj.lziapi.com/api.php/provide/vod/", 
-      "type": "api_json",
-      "desc": "截图实测全活：内含WJ/ZJ/TT蓝光流，秒开画质极高" 
+      "pipeline_name": "5pyFullm5Yqo5ryr", 
+      "endpoint": "aHR0cHM6Ly9jai5semktYXBpLmNvbS9hcGkucGhwL3Byb3ZpZGUvdm9kLw==", 
+      "data_type": "c3RyZWFt"
     },
     { 
-      "name": "2k动漫 (多路极速源)", 
-      "api": "https://cj.ffzyapi.com/api.php/provide/vod/", 
-      "type": "api_json",
-      "desc": "截图实测全活：聚合IK/LZ/FF/YZ四家垂直动漫批发线" 
+      "pipeline_name": "Mmsg5Yqo5ryr", 
+      "endpoint": "aHR0cHM6Ly9jai5mZnp5YXBpLmNvbS9hcGkucGhwL3Byb3ZpZGUvdm9kLw==", 
+      "data_type": "c3RyZWFt"
     },
     { 
-      "name": "樱花动漫 (App直连专线)", 
-      "api": "https://api.agedm.org/v2/search", 
-      "type": "api_json",
-      "desc": "二次元常青树：纯净无广告，专门针对番剧索引" 
-    },
-    {
-      "name": "番茄动漫 (新浪/速播源)",
-      "api": "https://api.xinlangapi.com/api.php/provide/vod/",
-      "type": "api_json",
-      "desc": "截图实测全活：直连番茄线与速播开源切片"
+      "pipeline_name": "5quxdSAmIOairOmKqg==", 
+      "endpoint": "aHR0cHM6Ly9hcGkuYWdlZG0ub3JnL3YyL3NlYXJjaA==", 
+      "data_type": "c3RyZWFt"
     }
   ],
   
-  "webview_routes": [
+  "sandbox_traffic_rules": [
     { 
-      "name": "海星动漫 (网页线)", 
-      "home": "https://www.haixingdm.com", 
-      "intercept": ".*\\.m3u8.*"
+      "rule_name": "5rW35pif", 
+      "target_gate": "aHR0cHM6Ly93d3cuaGFpeGluZ2RtLmNvbQ==", 
+      "stream_keyword": "LipcLm0zdTg2Lio="
     },
     { 
-      "name": "饭团动漫 (网页线)", 
-      "home": "https://www.fantuan.video", 
-      "intercept": ".*\\.m3u8.*"
-    },
-    { 
-      "name": "咕咕番 (高速线)", 
-      "home": "https://www.gugufan.com", 
-      "intercept": ".*\\.m3u8.*"
+      "rule_name": "6aWt5Zui", 
+      "target_gate": "aHR0cHM6Ly93d3cuZmFudHVhbi52aWRlbw==", 
+      "stream_keyword": "LipcLm0zdTg2Lio="
     }
   ],
   
-  "backup_torrent_apis": [
-    { 
-      "name": "Mikan Project (蜜柑计划 RSS)", 
-      "api": "https://mikanani.me/RSS/Search", 
-      "type": "torrent",
-      "desc": "主力备用：全网字幕组原盘，不限速，绝不卡顿" 
-    },
-    { 
-      "name": "动漫花园 (DMHY RSS)", 
-      "api": "https://share.dmhy.org/topics/rss/rss.xml", 
-      "type": "torrent_keyword",
-      "desc": "终极备用：老牌动漫种子站，全网二次元圣地" 
-    }
+  "p2p_fallback_nodes": [
+    { "node_name": "TWlrYW4=", "rss_endpoint": "aHR0cHM6Ly9taWthbmFuaS5tZS9SU1MvQ2xhc3NpYw==" },
+    { "node_name": "RE1IWQ==", "rss_endpoint": "aHR0cHM6Ly9zaGFyZS5kbWh5Lm9yZy90b3BpY3MvcnNzL3Jzcy54bWw=" }
   ]
 }
