@@ -1,47 +1,92 @@
 {
   "version": "20260529-Ultimate-Plus",
   "comment": "Aniweb 终极混合型保活配置文件",
-  
+
   "global_apis": {
     "bangumi_base": "https://api.bgm.tv",
     "dandanplay_base": "https://api.dandanplay.net/api/v2",
     "moegirl_api": "https://zh.moegirl.org.cn/api.php",
-    "bilibili_search": "https://api.bilibili.com/x/web-interface/wbi/search/type"
+    "bilibili_search": "https://s.search.bilibili.com/main/suggest"
   },
-  
+
+  "search_suggestion_sources": [
+    {
+      "type": "bilibili",
+      "enabled": true,
+      "name": "B站",
+      "endpoint": "https://s.search.bilibili.com/main/suggest",
+      "query_param": "term",
+      "timeout_ms": 500,
+      "priority": 10
+    },
+    {
+      "type": "moegirl",
+      "enabled": true,
+      "name": "萌娘百科",
+      "endpoint": "https://zh.moegirl.org.cn/api.php",
+      "query_param": "search",
+      "timeout_ms": 500,
+      "priority": 20,
+      "extra_params": {
+        "action": "opensearch",
+        "limit": "8",
+        "namespace": "0",
+        "format": "json"
+      }
+    },
+    {
+      "type": "bangumi",
+      "enabled": true,
+      "name": "Bangumi",
+      "endpoint": "https://api.bgm.tv/v0/search/subjects",
+      "query_param": "keyword",
+      "timeout_ms": 650,
+      "priority": 30,
+      "extra_params": {
+        "sort": "match"
+      }
+    }
+  ],
+
   "dynamic_http_pipelines": [
-    { 
-      "pipeline_name": "5pyFullm5Yqo5ryr", 
-      "endpoint": "aHR0cHM6Ly9jai5semktYXBpLmNvbS9hcGkucGhwL3Byb3ZpZGUvdm9kLw==", 
+    {
+      "pipeline_name": "5pyFullm5Yqo5ryr",
+      "endpoint": "aHR0cHM6Ly9jai5semktYXBpLmNvbS9hcGkucGhwL3Byb3ZpZGUvdm9kLw==",
       "data_type": "c3RyZWFt"
     },
-    { 
-      "pipeline_name": "Mmsg5Yqo5ryr", 
-      "endpoint": "aHR0cHM6Ly9jai5mZnp5YXBpLmNvbS9hcGkucGhwL3Byb3ZpZGUvdm9kLw==", 
+    {
+      "pipeline_name": "Mmsg5Yqo5ryr",
+      "endpoint": "aHR0cHM6Ly9jai5mZnp5YXBpLmNvbS9hcGkucGhwL3Byb3ZpZGUvdm9kLw==",
       "data_type": "c3RyZWFt"
     },
-    { 
-      "pipeline_name": "5quxdSAmIOairOmKqg==", 
-      "endpoint": "aHR0cHM6Ly9hcGkuYWdlZG0ub3JnL3YyL3NlYXJjaA==", 
+    {
+      "pipeline_name": "5quxdSAmIOairOmKqg==",
+      "endpoint": "aHR0cHM6Ly9hcGkuYWdlZG0ub3JnL3YyL3NlYXJjaA==",
       "data_type": "c3RyZWFt"
     }
   ],
-  
+
   "sandbox_traffic_rules": [
-    { 
-      "rule_name": "5rW35pif", 
-      "target_gate": "aHR0cHM6Ly93d3cuaGFpeGluZ2RtLmNvbQ==", 
+    {
+      "rule_name": "5rW35pif",
+      "target_gate": "aHR0cHM6Ly93d3cuaGFpeGluZ2RtLmNvbQ==",
       "stream_keyword": "LipcLm0zdTg2Lio="
     },
-    { 
-      "rule_name": "6aWt5Zui", 
-      "target_gate": "aHR0cHM6Ly93d3cuZmFudHVhbi52aWRlbw==", 
+    {
+      "rule_name": "6aWt5Zui",
+      "target_gate": "aHR0cHM6Ly93d3cuZmFudHVhbi52aWRlbw==",
       "stream_keyword": "LipcLm0zdTg2Lio="
     }
   ],
-  
+
   "p2p_fallback_nodes": [
-    { "node_name": "TWlrYW4=", "rss_endpoint": "aHR0cHM6Ly9taWthbmFuaS5tZS9SU1MvQ2xhc3NpYw==" },
-    { "node_name": "RE1IWQ==", "rss_endpoint": "aHR0cHM6Ly9zaGFyZS5kbWh5Lm9yZy90b3BpY3MvcnNzL3Jzcy54bWw=" }
+    {
+      "node_name": "TWlrYW4=",
+      "rss_endpoint": "aHR0cHM6Ly9taWthbmFuaS5tZS9SU1MvQ2xhc3NpYw=="
+    },
+    {
+      "node_name": "RE1IWQ==",
+      "rss_endpoint": "aHR0cHM6Ly9zaGFyZS5kbWh5Lm9yZy90b3BpY3MvcnNzL3Jzcy54bWw="
+    }
   ]
 }
